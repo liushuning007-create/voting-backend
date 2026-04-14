@@ -4,7 +4,8 @@ import { dirname, join } from 'path';
 import bcrypt from 'bcryptjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const db = new DatabaseSync(join(__dirname, '../../database.db'));
+const dbPath = process.env.DB_PATH || join(__dirname, '../../database.db');
+const db = new DatabaseSync(dbPath);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
